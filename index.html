@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Contact form</title>
+  </head>
+  <style>
+    
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap");
+
+:root {
+  --grey900: #2a4144;
+  --grey500: #86a2a5;
+  --white: #ffffff;
+  --green600: #0c7d69;
+  --green200: #e0f1e8;
+  --red: #d73c3c;
+}
+
+body {
+  font-family: "Karla", sans-serif;
+  color: var(--grey900);
+  background-color: var(--green200);
+  font-size: 18px;
+  line-height: 1.5;
+  position: relative;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+
+main {
+  padding: 32px 16px;
+}
+
+#contact-form {
+  background-color: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+}
+
+.form-container {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.input-group {
+  display: grid;
+  gap: 8px;
+}
+
+.required {
+  margin-left: 8px;
+  color: var(--green600);
+  font-weight: 700;
+}
+
+.name-group {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  height: 100%;
+}
+
+label,
+legend {
+  font-size: 16px;
+}
+
+legend {
+  margin-bottom: 16px;
+}
+
+fieldset {
+  border: none;
+  display: grid;
+  gap: 16px;
+}
+
+.custom-radio {
+  font-size: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--grey500);
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+.custom-radio:hover {
+  border: 1px solid var(--green600);
+}
+
+.custom-radio.checked {
+  background-color: var(--green200);
+  border-color: var(--green600);
+}
+
+.custom-radio.checked:hover {
+  background-color: var(--white);
+  border-color: var(--green600);
+}
+
+.custom-radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--grey500);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.custom-radio input[type="radio"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 12px;
+  height: 12px;
+  background-color: var(--green600);
+  border-radius: 50%;
+}
+
+.custom-radio input[type="radio"]:checked {
+  border: 2px solid var(--green600);
+}
+
+.custom-radio input[type="radio"]:checked::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  border: 1px solid var(--grey500);
+  padding: 12px 24px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border: 1px solid var(--green600);
+}
+
+input:hover,
+textarea:hover {
+  border: 1px solid var(--green600);
+}
+
+textarea {
+  height: 240px;
+  resize: none;
+}
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+button {
+  background: var(--green600);
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: var(--white);
+  cursor: pointer;
+  height: 59px;
+  width: 100%;
+  font-size: 18px;
+  font-family: inherit;
+  font-weight: 700;
+  margin-top: 40px;
+}
+
+button:hover {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    var(--green600);
+}
+
+#toast {
+  display: none;
+  gap: 8px;
+  background-color: var(--grey900);
+  border-radius: 12px;
+  padding: 24px;
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.toast-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  columns: var(--white);
+  font-weight: 700;
+}
+
+#toast p {
+  color: var(--green200);
+}
+
+#toast.visible {
+  display: grid;
+}
+
+.checkbox-group label {
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--grey500);
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  padding: 0;
+}
+
+.checkbox-group input[type="checkbox"]:hover {
+  border-color: var(--green600);
+}
+
+.checkbox-group input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 128, 0, 0.3);
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+  background-color: var(--green600);
+  border-color: var(--green600);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.input-error {
+  border: 1px solid var(--red);
+}
+
+.error-message {
+  color: var(--red);
+  font-size: 16px;
+}
+
+@media (min-width: 700px) {
+  #contact-form {
+    padding: 40px;
+    max-width: 690px;
+    width: 100%;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+  }
+
+  fieldset {
+    border: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .name-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  textarea {
+    height: 132px;
+  }
+}
+
+@media (min-width: 820px) {
+  #contact-form {
+    max-width: 736px;
+  }
+
+  textarea {
+    height: 105px;
+  }
+}
+
+  </style>
+  <body>
+    <main>
+      <section
+        id="contact-form"
+        tabindex="-1"
+        role="region"
+        aria-labelledby="contact-form-heading"
+      >
+        <h1 id="contact-form-heading">Contact Us</h1>
+        <form id="form" novalidate>
+          <div class="form-container">
+            <div class="name-group">
+              <div class="input-group">
+                <label for="fName"
+                  >First Name<span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="fName"
+                  name="fName"
+                  autocomplete="given-name"
+                  aria-describedby="fName-error"
+                  required
+                />
+                <span
+                  class="error-message"
+                  id="fName-error"
+                  aria-live="polite"
+                ></span>
+              </div>
+              <div class="input-group">
+                <label for="lName"
+                  >Last Name<span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  id="lName"
+                  name="lName"
+                  autocomplete="family-name"
+                  aria-describedby="lName-error"
+                  required
+                />
+                <span
+                  class="error-message"
+                  id="lName-error"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="email"
+                >Email Address<span class="required">*</span></label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              />
+              <span
+                class="error-message"
+                id="email-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-group">
+              <fieldset>
+                <legend>Query Type<span class="required">*</span></legend>
+                <label class="custom-radio">
+                  <input
+                    type="radio"
+                    name="enquiry"
+                    value="general"
+                    aria-describedby="enquiry-error"
+                  />
+                  <span class="radio-text">General Enquiry</span>
+                </label>
+                <label class="custom-radio">
+                  <input
+                    type="radio"
+                    name="enquiry"
+                    value="support"
+                    aria-describedby="enquiry-error"
+                  />
+                  <span class="radio-text">Support Request</span>
+                </label>
+              </fieldset>
+              <span
+                class="error-message"
+                id="enquiry-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-group">
+              <label for="message"
+                >Message<span class="required">*</span></label
+              >
+              <textarea
+                id="message"
+                name="message"
+                autocomplete="off"
+                aria-describedby="message-error"
+                required
+              ></textarea>
+              <span
+                class="error-message"
+                id="message-error"
+                aria-live="polite"
+              ></span>
+            </div>
+          </div>
+          <div class="input-group">
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="consent"
+                name="consent"
+                aria-describedby="consent-error"
+                required
+              />
+              <label for="consent"
+                >I consent to being contacted by the team<span class="required"
+                  >*</span
+                ></label
+              >
+            </div>
+            <span
+              class="error-message"
+              id="consent-error"
+              aria-live="polite"
+            ></span>
+          </div>
+          <button type="submit" id="submitBtn">Submit</button>
+        </form>
+        <div
+          id="toast-container"
+          aria-live="polite"
+          aria-atomic="true"
+          class="toast-container"
+        ></div>
+      </section>
+      <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-hidden="true"
+        class="toast"
+      >
+        <p class="toast-heading">
+          <img
+            src="./assets/images/icon-success-check.svg"
+            class="success"
+            alt=""
+            aria-hidden="true"
+          />Message Sent!
+        </p>
+
+        <p>Thanks for completing the form. We'll be in touch soon!</p>
+      </div>
+    </main>
+    
+  </body>
+</html>
